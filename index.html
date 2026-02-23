@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convite Princesa Ágatha</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link rel="stylesheet" href="Style.css" type="text/css"/>
+</head>
+<body>
+
+<div id="container-convite">
+    <img src="imagens/imagem.png" alt="Convite Princesa Ágatha" class="imagem-fundo">
+
+    <div class="botoes-overlay">
+        <a href="https://maps.app.goo.gl/hQNFnGUArihW3ZBE8?g_st=aw" target="_blank" class="btn btn-local">
+            📍 localização
+        </a>
+        <button class="btn btn-presenca" onclick="abrirModal()">
+            🏰 Registrar presença no reino
+        </button>
+    </div>
+</div>
+
+<div id="modal-registro">
+    <div class="caixa-registro">
+        <h2 style="color: #6a4a93;">Convocação real</h2>
+        <p>Como devemos chamar Vossa Alteza?</p>
+        <input type="text" id="nomeVisitante" placeholder="Seu nome...">
+        
+        <p>Qual personalidade real te representa?</p>
+<select id="escolhaPrincesa">
+    <optgroup label="Princesas">
+        <option value="Branca de Neve (Amorosa)">Branca de Neve (Amorosa)</option>
+        <option value="Cinderela (Gentil)">Cinderela (Gentil)</option>
+        <option value="Ariel (Curiosa)">Ariel (Curiosa)</option>
+        <option value="Tiana (Determinada)">Tiana (Determinada)</option>
+    </optgroup>
+    
+    <optgroup label="Príncipes">
+        <option value="Príncipe Encantado (Elegante)">Príncipe Encantado (Elegante)</option>
+        <option value="Aladdin (Aventureiro)">Aladdin (Aventureiro)</option>
+        <option value="Li Shang (Líder)">Li Shang (Líder)</option>
+        <option value="Flynn Rider (Engraçado)">Flynn Rider (Engraçado)</option>
+     
+    </optgroup>
+</select>
+
+        <button onclick="emitirTitulo()" style="background: #f7a52d; color: white; border: none; padding: 15px; border-radius: 50px; width: 100%; cursor: pointer; font-weight: bold;">
+            📜 GERAR CERTIFICADO
+        </button>
+        <p onclick="fecharModal()" style="color: #999; cursor: pointer; margin-top: 15px;">Fechar</p>
+    </div>
+</div>
+
+<script>
+    function abrirModal() { document.getElementById('modal-registro').style.display = 'flex'; }
+    function fecharModal() { document.getElementById('modal-registro').style.display = 'none'; }
+
+    function emitirTitulo() {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: 'landscape' });
+        const nome = document.getElementById('nomeVisitante').value || "Convidado Especial";
+        const princesa = document.getElementById('escolhaPrincesa').value;
+
+        // Estilo do Certificado
+        doc.setFillColor(255, 250, 255);
+        doc.rect(0, 0, 297, 210, 'F');
+        doc.setDrawColor(212, 175, 55);
+        doc.setLineWidth(10);
+        doc.rect(10, 10, 277, 190);
+
+        doc.setFont("times", "bolditalic");
+        doc.setTextColor(106, 74, 147);
+        doc.setFontSize(40);
+        doc.text("Título de Nobreza Oficial", 148, 60, { align: "center" });
+
+        doc.setFont("times", "normal");
+        doc.setTextColor(0, 0, 0);
+        doc.setFontSize(22);
+        doc.text("Certificamos que o(a) nobre", 148, 90, { align: "center" });
+        
+        doc.setFontSize(32);
+        doc.setFont("times", "bold");
+        doc.text(nome, 148, 115, { align: "center" });
+
+        doc.setFontSize(18);
+        doc.setFont("times", "italic");
+        doc.text(`confirmou presença no 1º Aninho da Princesa Ágatha`, 148, 140, { align: "center" });
+        doc.text(`representando a nobreza de: ${princesa}.`, 148, 155, { align: "center" });
+
+        doc.setFontSize(14);
+        doc.text("11 de Abril de 2026", 148, 185, { align: "center" });
+
+        doc.save(`Certificado_Real_${nome}.pdf`);
+        fecharModal();
+    }
+</script>
+
+</body>
+</html>
